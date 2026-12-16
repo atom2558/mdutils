@@ -75,3 +75,15 @@ class TestMDCheckbox(TestCase):
         checkbox = MDCheckbox(complex_items)
 
         self.assertEqual(expected_checkbox_list, checkbox.get_md())
+
+    def test_checked_marker_requires_a_space(self):
+        checkbox = MDCheckbox(["xylophone", "x", "x done"])
+
+        self.assertEqual(
+            "- [ ] xylophone\n- [ ] x\n- [x] done\n", checkbox.get_md()
+        )
+
+    def test_checked_default_preserves_x_words(self):
+        checkbox = MDCheckbox(["xylophone", "x done"], checked=True)
+
+        self.assertEqual("- [x] xylophone\n- [x] done\n", checkbox.get_md())
